@@ -19,6 +19,7 @@ class Solution {
         for(int i=0;i<n;i++){
             if(dp[i]==fmax) {
                 ind = i;
+                break;
             } 
         }
         int prev = nums[ind];
