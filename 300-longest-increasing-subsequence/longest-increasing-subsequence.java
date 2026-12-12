@@ -1,17 +1,28 @@
 class Solution {
-    int[][] dp;
     public int lengthOfLIS(int[] nums) {
-        dp = new int[nums.length+1][nums.length+1];
-        for(int[] n : dp) Arrays.fill(n, -1);
-        return helper(nums, -1, 0);
+        ArrayList<Integer> arl = new ArrayList<>();
+        for(int ele : nums){
+            if(arl.size() == 0 || ele > arl.get(arl.size()-1)) arl.add(ele);
+            else{
+                replaceLB(ele, arl);
+            }
+        }
+        return arl.size();
     }
-
-    int helper(int[] nums, int prev, int idx){
-        if(idx == nums.length) return 0;
-        if(dp[prev+1][idx]!=-1) return dp[prev+1][idx];
-        int skip = helper(nums, prev, idx+1);
-        if(prev!=-1 && nums[idx]<=nums[prev]) return skip;
-        int pick = 1 + helper(nums, idx, idx+1);
-        return dp[prev+1][idx] = Math.max(pick, skip);
+    void replaceLB(int ele, ArrayList<Integer> arl){
+        int lb = -1;
+        int low = 0;
+        int high = arl.size()-1;
+        while(low<=high){
+            int mid = low + (high-low)/2;
+            if(arl.get(mid)>=ele){
+                lb = mid;
+                high = mid-1;
+            }
+            else {
+                low = mid+1;
+            }
+        }
+        arl.set(lb, ele);
     }
 }
