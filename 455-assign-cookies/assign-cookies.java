@@ -4,7 +4,7 @@ class Solution {
         Arrays.sort(s);
         int count=0;
         int j=0; int i=0;
-        while(i < Math.min(g.length, s.length) && j < s.length){
+        while(i < g.length && j < s.length){
             if(g[i]>s[j]) j++;
             else{
                 count++;
