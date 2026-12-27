@@ -10,30 +10,23 @@
  */
 class Solution {
     public ListNode deleteDuplicates(ListNode head) {
-        ArrayList<Integer> arl = new ArrayList<>();
-        ListNode curr = head;
-        while(curr!=null && curr.next!=null){
-            if(curr.val == curr.next.val){
-                if (arl.isEmpty() || arl.get(arl.size() - 1) != curr.val) {
-                    arl.add(curr.val);
-                }
+        ListNode dummy = new ListNode(-1);
+        ListNode i = head;
+        ListNode j = head;
+        ListNode temp = dummy;
+        while(i!=null){
+            if(i.next == null || i.val != i.next.val){
+                temp.next = i;
+                temp = i;
+                i = i.next;
             }
-            curr = curr.next;
-        }
-        ListNode h1 = new ListNode(0);
-        ListNode c = h1;
-        curr = head;
-        while(curr!=null){
-            if(arl.contains(curr.val)) {
-                curr = curr.next;
-                continue;
+            else {
+                j = i;
+                while(j != null && i.val == j.val) j = j.next;
+                i = j;  
+                temp.next = i;
             }
-            else{
-                c.next = new ListNode(curr.val);
-                c = c.next;
-            } 
-            curr = curr.next;
         }
-        return h1.next;
+        return dummy.next;
     }
 }
